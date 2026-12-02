@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vowel Thief — a word game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" class="hidden">
+    <div class="hud-item"><span class="hud-label">ROUND</span><span id="hud-round">1/10</span></div>
+    <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+    <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives">♥♥♥</span></div>
+    <div class="hud-item"><span class="hud-label">TIME</span><span id="hud-time">30</span></div>
+  </header>
+  <div id="timer-bar"><div id="timer-fill"></div></div>
+
+  <main id="screen-title" class="screen">
+    <h1>THE<br>VOWEL<br>THIEF</h1>
+    <p class="tagline">Someone stole every vowel in town.<br>Put them back — before the screen goes dark.</p>
+    <p class="town-label">TOWN LIGHTS — <span class="town-count">0/10</span></p>
+    <div class="town"></div>
+    <section class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li>A word appears with its <b>vowels stolen</b> — only consonants show.</li>
+        <li>Type the missing vowels <b>A E I O U</b> (or click the vowel buttons) to fill the empty tiles, left to right.</li>
+        <li>Press <b>Enter</b> to check. All vowels right: the word is saved and you score <b>100 + 10 per second left</b>.</li>
+        <li>Wrong vowels cost <b>1 life</b>. Each word gives you <b>30 seconds</b>. Save all <b>10 words</b> with 3 lives.</li>
+        <li>The thief <b>DARES</b> you: check with <b>DARE</b> instead and a right answer pays <b>double</b> — but a wrong guess costs <b>2 lives</b>.</li>
+        <li>Rounds get harder as you go: <b>WARM-UP</b>, then <b>ON THE TRAIL</b>, then <b>THE THIEF'S LAIR</b>. Each saved word lights one house in town — light all <b>10</b> to bring the town back.</li>
+      </ol>
+      <p class="controls"><b>CONTROLS</b> — Keyboard: A E I O U to fill · D to take the dare · Enter to check · Backspace to undo · Mouse: click a vowel button or a filled tile to clear it.</p>
+      <p class="twist"><b>THE TWIST</b> — you never see the word. You only see its skeleton and one clue, and every vowel you place is a bet. The thief dares you to double the bet — double points, or double the price.</p>
+    </section>
+    <button id="btn-start" class="big-btn">START — CATCH THE THIEF</button>
+  </main>
+
+  <main id="screen-play" class="screen hidden">
+    <p id="zone"></p>
+    <p class="town-label">TOWN LIGHTS — <span class="town-count">0/10</span></p>
+    <div class="town"></div>
+    <p id="clue">Clue goes here.</p>
+    <div id="tiles"></div>
+    <p id="feedback">&nbsp;</p>
+    <div id="vowel-row">
+      <button class="vowel-btn" data-vowel="A">A</button>
+      <button class="vowel-btn" data-vowel="E">E</button>
+      <button class="vowel-btn" data-vowel="I">I</button>
+      <button class="vowel-btn" data-vowel="O">O</button>
+      <button class="vowel-btn" data-vowel="U">U</button>
+    </div>
+    <div class="play-actions">
+      <button id="btn-check" class="big-btn">CHECK ✓ (Enter)</button>
+      <button id="btn-dare" class="dare-btn">DARE ×2 (D)</button>
+      <button id="btn-clear" class="ghost-btn">CLEAR ✕</button>
+    </div>
+  </main>
+
+  <main id="screen-end" class="screen hidden">
+    <h1 id="end-title">CASE CLOSED</h1>
+    <p id="end-line">You put every vowel back.</p>
+    <p class="town-label">TOWN LIGHTS — <span class="town-count">0/10</span></p>
+    <div class="town"></div>
+    <div class="end-stats">
+      <div><span class="hud-label">FINAL SCORE</span><span id="end-score">0</span></div>
+      <div><span class="hud-label">WORDS SAVED</span><span id="end-words">0/10</span></div>
+      <div><span class="hud-label">RANK</span><span id="end-rank">—</span></div>
+    </div>
+    <button id="btn-again" class="big-btn">PLAY AGAIN</button>
+  </main>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
